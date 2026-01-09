@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Two-Factor Authentication</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "primary-dark": "#005a61",
+                        "primary-light": "#00858f",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#262626",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 15px -3px rgba(0, 108, 117, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .glass-panel {
+                @apply bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-xl border border-white/20 dark:border-white/5;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-300">
+<header class="fixed top-0 z-50 w-full glass-panel border-b border-slate-200/50 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-4 max-w-md mx-auto w-full md:max-w-full relative">
+<button class="size-10 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors -ml-2">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Two-Factor Auth</h1>
+<div class="size-10"></div> 
+</div>
+</header>
+<main class="relative pt-24 pb-12 min-h-screen w-full max-w-md mx-auto md:max-w-full md:px-6 lg:max-w-4xl">
+<section class="px-4 mb-8 text-center">
+<div class="size-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-6 text-primary ring-8 ring-primary/5">
+<span class="material-symbols-outlined text-[40px]">shield_lock</span>
+</div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Secure Your Account</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs mx-auto">
+                Two-factor authentication adds an extra layer of security to your account by requiring more than just a password to log in.
+            </p>
+</section>
+<section class="px-4 mb-8">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-5 shadow-soft border border-slate-100 dark:border-white/5 flex items-center justify-between">
+<div class="flex-1 pr-4">
+<h3 class="font-bold text-slate-900 dark:text-white">Enable 2FA</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Require a verification code on login</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-7 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary transition-colors duration-300"></div>
+</label>
+</div>
+</section>
+<div class="animate-fade-in">
+<section class="mb-8">
+<h3 class="px-6 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Authentication App</h3>
+<div class="mx-4 bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-soft border border-slate-100 dark:border-white/5 flex flex-col items-center">
+<div class="relative bg-white p-4 rounded-xl border-2 border-slate-100 mb-6">
+<div class="size-40 bg-slate-900 pattern-dots relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 p-3 grid grid-cols-2 gap-16">
+<div class="size-12 border-4 border-white bg-slate-900 flex items-center justify-center">
+<div class="size-6 bg-white"></div>
+</div>
+<div class="size-12 border-4 border-white bg-slate-900 flex items-center justify-center">
+<div class="size-6 bg-white"></div>
+</div>
+<div class="size-12 border-4 border-white bg-slate-900 flex items-center justify-center">
+<div class="size-6 bg-white"></div>
+</div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white p-1 rounded-full">
+<span class="material-symbols-outlined text-primary text-[28px]">lock</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center w-full">
+<p class="text-sm font-bold text-slate-900 dark:text-white mb-2">Scan QR Code</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
+                            Open Google Authenticator or your preferred app and scan the QR code above.
+                        </p>
+<div class="relative group">
+<div class="w-full bg-slate-50 dark:bg-black/20 rounded-xl border border-slate-200 dark:border-white/10 p-3 flex items-center justify-between gap-3 cursor-pointer hover:border-primary/50 transition-colors">
+<code class="flex-1 text-sm font-mono font-semibold text-slate-700 dark:text-slate-300 text-center tracking-widest">H7J2 K9L3 M5N1 P4Q8</code>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors text-[20px]">content_copy</span>
+</div>
+<p class="text-[10px] text-slate-400 mt-2 text-center">Tap to copy setup key manually</p>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-10">
+<h3 class="px-6 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Recovery Methods</h3>
+<div class="mx-4 bg-surface-light dark:bg-surface-dark rounded-2xl overflow-hidden shadow-soft border border-slate-100 dark:border-white/5 divide-y divide-slate-100 dark:divide-white/5">
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group text-left">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-500">
+<span class="material-symbols-outlined text-[22px]">key</span>
+</div>
+<div>
+<span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Recovery Codes</span>
+<span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Generate codes for emergency login</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group text-left">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-600 dark:text-blue-500">
+<span class="material-symbols-outlined text-[22px]">sms</span>
+</div>
+<div>
+<span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-primary transition-colors">SMS Fallback</span>
+<span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">+1 (555) •••-••99</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">edit</span>
+</button>
+</div>
+</section>
+<section class="px-4 pb-8">
+<button class="w-full py-4 rounded-2xl bg-primary text-white font-bold text-sm shadow-glow hover:bg-primary-light active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                    Verify &amp; Save
+                </button>
+</section>
+</div>
+</main>
+<style>
+        .pattern-dots {
+            background-image: radial-gradient(white 20%, transparent 20%), radial-gradient(white 20%, transparent 20%);
+            background-color: #1a1a1a;
+            background-position: 0 0, 5px 5px;
+            background-size: 10px 10px;
+        }
+    </style>
+
+</body></html>

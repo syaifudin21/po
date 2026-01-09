@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Address List</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "primary-dark": "#005a61",
+                        "primary-light": "#00858f",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#262626",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 15px -3px rgba(0, 108, 117, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .glass-panel {
+                @apply bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-xl border border-white/20 dark:border-white/5;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-300">
+<header class="fixed top-0 z-50 w-full glass-panel border-b border-slate-200/50 dark:border-white/5">
+<div class="flex items-center justify-center px-4 py-4 max-w-md mx-auto w-full md:max-w-full relative">
+<h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">My Addresses</h1>
+</div>
+</header>
+<main class="relative pt-20 pb-28 min-h-screen w-full max-w-md mx-auto md:max-w-full md:px-6 md:pt-24 lg:max-w-4xl">
+<section class="px-4 mb-6">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3.5 border-none rounded-xl leading-5 bg-surface-light dark:bg-surface-dark text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary shadow-soft transition-all" placeholder="Search address..." type="text"/>
+</div>
+</section>
+<section class="px-4 space-y-3">
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 flex items-center gap-4 hover:border-primary/30 active:scale-[0.99] transition-all cursor-pointer group">
+<div class="size-12 rounded-full bg-primary/10 text-primary flex items-center justify-center border border-primary/20 flex-shrink-0">
+<span class="material-symbols-outlined">business</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">Main Office</h2>
+<div class="flex flex-col gap-0.5 mt-0.5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="truncate">Jl. Jendral Sudirman No. 10, Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span class="truncate">(021) 555-0123</span>
+</div>
+</div>
+</div>
+<button class="size-8 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 flex items-center gap-4 hover:border-primary/30 active:scale-[0.99] transition-all cursor-pointer group">
+<div class="size-12 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/20 flex-shrink-0">
+<span class="material-symbols-outlined">warehouse</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">Warehouse Cikarang</h2>
+<div class="flex flex-col gap-0.5 mt-0.5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="truncate">Kawasan Industri MM2100, Bekasi</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span class="truncate">(021) 899-0456</span>
+</div>
+</div>
+</div>
+<button class="size-8 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 flex items-center gap-4 hover:border-primary/30 active:scale-[0.99] transition-all cursor-pointer group">
+<div class="size-12 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20 flex-shrink-0">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">Outlet Grand Indonesia</h2>
+<div class="flex flex-col gap-0.5 mt-0.5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="truncate">Grand Indonesia Mall, Floor 3A, Jakarta</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span class="truncate">(021) 235-8091</span>
+</div>
+</div>
+</div>
+<button class="size-8 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 flex items-center gap-4 hover:border-primary/30 active:scale-[0.99] transition-all cursor-pointer group">
+<div class="size-12 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20 flex-shrink-0">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">Bandung Branch</h2>
+<div class="flex flex-col gap-0.5 mt-0.5">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span class="truncate">Jl. Asia Afrika No. 55, Bandung</span>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span class="truncate">(022) 423-7890</span>
+</div>
+</div>
+</div>
+<button class="size-8 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<button class="fixed right-5 bottom-24 z-40 size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 flex items-center justify-center hover:bg-primary-light active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-[28px] transition-transform group-hover:rotate-90">add</span>
+</button>
+<nav class="fixed bottom-0 z-50 w-full glass-panel border-t border-slate-200/50 dark:border-white/5 pb-safe">
+<div class="max-w-md mx-auto md:max-w-full flex justify-around items-center h-[60px] md:h-[70px]">
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">dashboard</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Home</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">inventory_2</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Products</span>
+</button>
+<div class="-mt-8">
+<button class="size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 flex items-center justify-center hover:bg-primary-light active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[28px]">local_offer</span>
+</button>
+</div>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">receipt_long</span>
+<span class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 flex items-center justify-center bg-red-500 text-white text-[9px] font-bold rounded-full px-1 border-2 border-white dark:border-[#262626]">3</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Invoices</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-[26px] group-active:scale-90">settings</span>
+</div>
+<span class="text-[10px] font-medium text-primary">Settings</span>
+</button>
+</div>
+<div class="h-[env(safe-area-inset-bottom)]"></div>
+</nav>
+</body></html>

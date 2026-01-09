@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice List</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "primary-dark": "#005a61",
+                        "primary-light": "#00858f",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#262626",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 15px -3px rgba(0, 108, 117, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .glass-panel {
+                @apply bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-xl border-b border-slate-200/50 dark:border-white/5;
+            }
+            .glass-nav {
+                @apply bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-xl border-t border-slate-200/50 dark:border-white/5;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      padding-bottom: 120px;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-300">
+<header class="fixed top-0 z-40 w-full glass-panel">
+<div class="max-w-md mx-auto w-full md:max-w-full px-4 pt-4 pb-3">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">Invoices</h1>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<div class="relative group cursor-pointer">
+<div class="size-8 rounded-full overflow-hidden border border-white/10">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpDu-9X8jDpBokUW5eCslKpoOOniG7zHGcD39nX47veAlXpv8AJhYVD8ZhmGlW07sGaJB6JbnwrROjJcggplg7IPG4oTK37lsGpaTDWNo4VEwPhURGaWkPjq2Z-MHKfKbOM3y77Cfb9DJqVCDl8R5xCdlBATRBBpQTbMFbQCRewqo-ljlEu7zwdZ4SSmxzW52uY5Uaf7tP95KTX4t0qL9_A4-QqX_spu5Bry7JwE17HNpLLIb7BDV4erxBy1LzVNzQ1bPgLi2Kht2d"/>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-black/20 text-slate-900 dark:text-white pl-10 pr-4 py-2.5 rounded-xl border-none focus:ring-2 focus:ring-primary/50 text-sm placeholder-slate-500 transition-shadow" placeholder="Search invoice, customer..." type="text"/>
+</div>
+</div>
+</header>
+<main class="relative pt-[130px] w-full max-w-md mx-auto md:max-w-full md:px-6 lg:max-w-4xl">
+<section class="px-4 flex flex-col gap-3">
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">#INV-001</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Budi Santoso</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
+                        Paid
+                    </span>
+<p class="text-[10px] text-slate-400 mt-1">20 Oct 2023</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3 mt-1">
+<p class="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
+<p class="text-base font-bold text-slate-900 dark:text-white">Rp 1.500.000</p>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined text-[20px]">pending</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">#INV-002</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Siti Aminah</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 uppercase tracking-wide">
+                        Unpaid
+                    </span>
+<p class="text-[10px] text-slate-400 mt-1">18 Oct 2023</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3 mt-1">
+<p class="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
+<p class="text-base font-bold text-slate-900 dark:text-white">Rp 750.000</p>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">#INV-003</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">PT Maju Jaya</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 uppercase tracking-wide">
+                        Overdue
+                    </span>
+<p class="text-[10px] text-slate-400 mt-1">15 Oct 2023</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3 mt-1">
+<p class="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
+<p class="text-base font-bold text-slate-900 dark:text-white">Rp 3.200.000</p>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">#INV-004</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Toko Makmur</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
+                        Paid
+                    </span>
+<p class="text-[10px] text-slate-400 mt-1">12 Oct 2023</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3 mt-1">
+<p class="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
+<p class="text-base font-bold text-slate-900 dark:text-white">Rp 450.000</p>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 shadow-soft border border-slate-100 dark:border-white/5 active:scale-[0.98] transition-transform duration-200">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<div class="p-2 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined text-[20px]">pending</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900 dark:text-white">#INV-005</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">CV Sejahtera</p>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 uppercase tracking-wide">
+                        Unpaid
+                    </span>
+<p class="text-[10px] text-slate-400 mt-1">08 Oct 2023</p>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3 mt-1">
+<p class="text-xs text-slate-500 dark:text-slate-400">Total Amount</p>
+<p class="text-base font-bold text-slate-900 dark:text-white">Rp 2.100.000</p>
+</div>
+</div>
+</section>
+</main>
+<button class="fixed z-40 bottom-[90px] right-4 size-14 bg-primary text-white rounded-full shadow-glow flex items-center justify-center hover:bg-primary-light active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<nav class="fixed bottom-0 z-50 w-full glass-nav pb-safe">
+<div class="max-w-md mx-auto md:max-w-full flex justify-around items-center h-[60px] md:h-[70px]">
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">dashboard</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Home</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">inventory_2</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Products</span>
+</button>
+<div class="-mt-8">
+<button class="size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 flex items-center justify-center hover:bg-primary-light active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[28px]">local_offer</span>
+</button>
+</div>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<div class="relative">
+<span class="material-symbols-outlined icon-filled text-primary text-[26px] transition-transform group-active:scale-90">receipt_long</span>
+<span class="absolute -top-1 -right-1 size-2 bg-primary rounded-full ring-2 ring-white dark:ring-[#262626]"></span>
+</div>
+<span class="text-[10px] font-bold text-primary">Invoices</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">settings</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Settings</span>
+</button>
+</div>
+<div class="h-[env(safe-area-inset-bottom)]"></div>
+</nav>
+
+</body></html>

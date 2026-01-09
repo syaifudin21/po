@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Address Details</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "primary-dark": "#005a61",
+                        "background-light": "#fafafa",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#2B2B2B",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(43, 43, 43, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-gray-900 dark:text-gray-100 min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-white">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 w-full glass-panel border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-gray-900 dark:text-white">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight text-center flex-1 pr-10">
+                My Address Details
+            </h1>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 flex flex-col pb-24 max-w-lg mx-auto w-full">
+<!-- Logo Uploader Section -->
+<div class="relative flex flex-col items-center pt-8 pb-6 px-6">
+<div class="relative group cursor-pointer">
+<!-- Avatar Image -->
+<div class="h-32 w-32 rounded-full bg-cover bg-center shadow-xl ring-4 ring-gray-200 dark:ring-surface-dark transition-all duration-300 group-hover:ring-primary/50 relative overflow-hidden" data-alt="Abstract geometric business logo with teal accents" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzyx9mXyke72L5tjwpfzi8mWIC5Ir84JjL-aX1DWWFZl2TR0lwBXgwgfEsDs-P6cjAFCU1oiqFqWBFYErRHbwYt4wPoKWeVHMtt48G_879x0sS2j-hb0sC9E0TMyyo-u2TyKLq_GXejfCTX89VLU2FVsHvFZ_XctykU4L_RSV1mXTy2MC5ieKHGwnDlCXuy5nfRgisqgHZlqm8Evk43ieCWPimmRc14frLFJEtoACkaWRjtrazec-59xJXtyaN7SRCmRzE58LpdFdW");'>
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+</div>
+</div>
+<!-- Edit Badge -->
+<button class="absolute bottom-1 right-1 bg-primary text-white p-2 rounded-full shadow-lg hover:bg-primary-dark transition-colors flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="mt-4 text-center">
+<h2 class="text-xl font-bold dark:text-white text-gray-900">Acme Innovations</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tap icon to update logo</p>
+</div>
+</div>
+<!-- Form Container -->
+<div class="flex flex-col gap-8 px-4 sm:px-6">
+<!-- Section: Identity -->
+<section class="flex flex-col gap-4 animate-fade-in-up" style="animation-delay: 100ms;">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h3 class="text-base font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Business Identity</h3>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-1 shadow-sm border border-gray-100 dark:border-gray-800">
+<label class="block px-4 py-3">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1 uppercase tracking-wider">Business Name</span>
+<input class="w-full bg-transparent border-none p-0 text-lg font-medium text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0 leading-relaxed" placeholder="Enter business name" type="text" value="Acme Innovations Ltd."/>
+</label>
+</div>
+</section>
+<!-- Section: Location -->
+<section class="flex flex-col gap-4 animate-fade-in-up" style="animation-delay: 200ms;">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+<h3 class="text-base font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Location</h3>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Street Address -->
+<label class="block px-5 py-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-text">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Street Address</span>
+<input class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0" placeholder="123 Main St" type="text" value="123 Innovation Blvd, Suite 400"/>
+</label>
+<!-- City/State/Zip Grid -->
+<div class="flex flex-row divide-x divide-gray-100 dark:divide-gray-800">
+<label class="block px-5 py-4 flex-1 min-w-0 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-text">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">City</span>
+<input class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0" type="text" value="San Francisco"/>
+</label>
+<label class="block px-5 py-4 w-1/3 min-w-0 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-text">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Zip</span>
+<input class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0" type="text" value="94107"/>
+</label>
+</div>
+<!-- Country -->
+<label class="block px-5 py-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer group">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Country</span>
+<div class="flex items-center justify-between">
+<select class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white focus:ring-0 cursor-pointer appearance-none">
+<option>United States</option>
+<option>Canada</option>
+<option>United Kingdom</option>
+</select>
+<span class="material-symbols-outlined text-gray-400 group-hover:text-primary transition-colors text-[20px]">expand_more</span>
+</div>
+</label>
+</div>
+<!-- Small Map Visual Context -->
+<div class="rounded-xl h-24 w-full bg-cover bg-center overflow-hidden border border-gray-200 dark:border-gray-800 opacity-60 grayscale hover:grayscale-0 transition-all duration-500" data-alt="Map view of San Francisco streets in dark mode" data-location="San Francisco" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0GuLqfVaXWEVKSDpf_mKwaCHpMKHEPPhFTZAhJiU3jZ41Lmr5M3Lter3Hlh0uq4sb1U1UeHqtKhrSAfUpIgcv7j0BJdJn79ZQ0S9NLj8Mo2obKH7ZTBMii-AWyFSDroDhcbYirM9wMOFofnrdh5gLCX-E5fQfoRf1rBK42jzuoKK00_UNDYjDkscnolNehbawqr3P3GU229qp8fu-IkZh3NluEWFhpGdWMGR72wZ83J4E-cVo3RJhvLFZ4eC_3MQT9Ds-pIiYPh3H");'>
+</div>
+</section>
+<!-- Section: Contact -->
+<section class="flex flex-col gap-4 animate-fade-in-up" style="animation-delay: 300ms;">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]">contact_support</span>
+<h3 class="text-base font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Contact Info</h3>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
+<label class="flex items-center px-5 py-4 gap-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-text">
+<span class="material-symbols-outlined text-gray-400 text-[22px]">call</span>
+<div class="flex-1">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Phone Number</span>
+<input class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0" type="tel" value="+1 (555) 123-4567"/>
+</div>
+</label>
+<label class="flex items-center px-5 py-4 gap-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-text">
+<span class="material-symbols-outlined text-gray-400 text-[22px]">mail</span>
+<div class="flex-1">
+<span class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Email Address</span>
+<input class="w-full bg-transparent border-none p-0 text-base font-normal text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-0" type="email" value="contact@acmeinno.com"/>
+</div>
+</label>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Footer -->
+<footer class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 z-40">
+<div class="max-w-lg mx-auto w-full">
+<button class="w-full bg-primary hover:bg-primary-dark active:scale-[0.98] transition-all duration-200 text-white font-bold h-14 rounded-xl shadow-lg shadow-primary/25 flex items-center justify-center gap-2 text-lg">
+<span class="material-symbols-outlined text-[24px]">check</span>
+                Save Changes
+            </button>
+</div>
+</footer>
+</body></html>

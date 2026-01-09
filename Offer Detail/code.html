@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Offer Details</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#1a1a1a",
+                        "card-dark": "#262626",
+                        "card-light": "#ffffff",
+                        "gold-accent": "#d4af37", // Muted gold
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary/30">
+<div class="relative min-h-screen flex flex-col pb-32 max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark">
+<header class="sticky top-0 z-30 flex items-center justify-between px-4 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<button class="flex items-center justify-center w-10 h-10 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Offer Details</h1>
+<button class="flex items-center justify-center w-10 h-10 -mr-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-primary">
+<span class="material-symbols-outlined text-[24px]">edit</span>
+</button>
+</header>
+<main class="flex-1 p-4 space-y-5">
+<section>
+<div class="flex items-center justify-between mb-2 px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Overview</h2>
+</div>
+<span class="text-xs font-mono text-gray-400">#OFF-2401</span>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-gray-200 dark:border-white/5 relative overflow-hidden">
+<div class="absolute right-0 top-0 p-3 opacity-10">
+<span class="material-symbols-outlined text-[120px] -mr-8 -mt-8 rotate-12 text-slate-900 dark:text-white">verified</span>
+</div>
+<div class="relative z-10 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-white leading-tight">Acme Corp Int.</h2>
+<p class="text-sm text-gray-500 font-medium mt-1">Jakarta, Indonesia</p>
+</div>
+<span class="bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 text-xs font-bold px-3 py-1.5 rounded-full border border-green-200 dark:border-green-500/20 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            Accepted
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2 border-t border-gray-100 dark:border-white/5">
+<div>
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wide">Issued</span>
+<div class="text-base font-semibold text-slate-700 dark:text-slate-200">Oct 24, 2024</div>
+</div>
+<div>
+<span class="text-xs text-gray-400 font-medium uppercase tracking-wide">Expires</span>
+<div class="text-base font-semibold text-slate-700 dark:text-slate-200">Nov 07, 2024</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-2 px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Line Items</h2>
+</div>
+<span class="bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-xs font-bold px-2 py-0.5 rounded-full border border-gray-200 dark:border-white/5">2 items</span>
+</div>
+<div class="space-y-3">
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-200 dark:border-white/5 flex gap-4 items-center group">
+<div class="h-16 w-16 shrink-0 rounded-xl bg-gray-200 dark:bg-gray-800 bg-cover bg-center border border-gray-100 dark:border-white/5" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgMwdUUJDhC2Cxgr1H_lX3SsPjud8UTLzPucEB8zSbrGieoduI6kX9vOTxP8h8KjZAyXTqH5Sgw0clPJPKQ1VrodGH616a2FWbQ1GQxlCeDZa99-Z7pJNrKRcpdSxiPWDrrhqINguMdLxRoGvw5KKaK209MYy55MokZA2AYbWtTCpuNG31iE9wRqfeSoUwnrEQ38a_G1Rx0_0O7_LLe0NxWYke3veDhkx1bf4N_necNlQDEBFPAOZW8_xWZkv17yqePuVBHb9Guplb')"></div>
+<div class="flex-1 min-w-0">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Ergonomic Chair</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-sm text-gray-500 font-medium">2 × Rp 3,900,000</span>
+</div>
+</div>
+<div class="text-right pl-2">
+<div class="text-sm font-bold text-slate-900 dark:text-white">Rp 7,800,000</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-200 dark:border-white/5 flex gap-4 items-center group">
+<div class="h-16 w-16 shrink-0 rounded-xl bg-gray-200 dark:bg-gray-800 bg-cover bg-center border border-gray-100 dark:border-white/5" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApEj-eEG9lfwRiW0clfGHwVjuNph8Y3wgxV8mz9G-SEvPrLGCC50vnxgdVzbE-nLhihrewhGeEFQVnA6dtK3Ssm_iDlZwmC2z0MPcIt00U2b6HEWZ8uvTV-ZW-iSsRnHvEX0as_JPVItWeohbD2cj7ZL-NAPVmcDG-JM9ISczF13xUO2T5OiFzeOjMiIQOlpbf4sG3MPtjWrdgafIzzg56W3lYPm5qnpYACY0PwkhlfbHrG-Wn0oVbF1zMwueWJDvblJxcfBXA8vm9')"></div>
+<div class="flex-1 min-w-0">
+<h3 class="text-base font-bold text-slate-900 dark:text-white truncate">Standing Desk</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-sm text-gray-500 font-medium">1 × Rp 7,800,000</span>
+</div>
+</div>
+<div class="text-right pl-2">
+<div class="text-sm font-bold text-slate-900 dark:text-white">Rp 7,800,000</div>
+</div>
+</div>
+</div>
+</section>
+<section class="pt-2">
+<div class="bg-card-light dark:bg-card-dark rounded-3xl p-6 border border-gray-200 dark:border-white/10 relative overflow-hidden shadow-sm">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-gold-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="space-y-3 relative z-10">
+<div class="flex justify-between items-center text-sm">
+<span class="text-gray-500 dark:text-gray-400">Subtotal</span>
+<span class="font-medium text-slate-900 dark:text-white">Rp 15,600,000</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-gray-500 dark:text-gray-400">Tax (11%)</span>
+<span class="font-medium text-slate-900 dark:text-white">Rp 1,716,000</span>
+</div>
+<div class="my-4 border-b border-dashed border-gray-200 dark:border-white/10"></div>
+<div class="flex justify-between items-end">
+<span class="text-base font-bold text-gray-500 dark:text-gray-400 mb-1">Total Amount</span>
+<div class="text-right">
+<div class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Rp 17,316,000</div>
+<div class="text-xs text-gray-400 font-medium">IDR</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="h-6"></div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-40 p-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-gray-200 dark:border-white/5 pb-8">
+<div class="relative max-w-md mx-auto w-full flex gap-3">
+<button class="flex-1 h-14 bg-transparent border-2 border-gray-300 dark:border-gray-700 hover:border-primary/50 text-slate-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 rounded-2xl text-base font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+                Download PDF
+            </button>
+<button class="w-14 h-14 shrink-0 bg-card-dark dark:bg-card-light hover:bg-primary text-white dark:text-black hover:text-white dark:hover:text-white rounded-2xl flex items-center justify-center shadow-lg transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[22px]">ios_share</span>
+</button>
+</div>
+</footer>
+</div>
+
+</body></html>

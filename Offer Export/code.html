@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Penawaran Harga Template</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2E7D56", // Matching the green from the leaf logo
+                        "background-light": "#F3F4F6", // Light gray background for the app view
+                        "background-dark": "#111827", // Dark background for dark mode
+                        "paper-light": "#FFFFFF",
+                        "paper-dark": "#1F2937",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    fontSize: {
+                        'xxs': '0.65rem',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-body min-h-screen text-gray-800 dark:text-gray-200 antialiased transition-colors duration-200">
+<nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10 border-b border-border-light dark:border-border-dark">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">
+<span class="material-icons">arrow_back</span>
+</button>
+<h1 class="text-lg font-semibold text-gray-900 dark:text-white">Export Preview</h1>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-primary">
+<span class="material-icons">share</span>
+</button>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-primary">
+<span class="material-icons">download</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-3xl mx-auto p-4 sm:p-6 lg:p-8">
+<div class="bg-paper-light dark:bg-paper-dark shadow-xl rounded-lg overflow-hidden border border-border-light dark:border-border-dark relative">
+<div class="px-6 pt-8 pb-4 text-center">
+<div class="flex justify-center mb-4">
+<div class="relative w-24 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 text-primary opacity-80" fill="currentColor" viewBox="0 0 24 24">
+<path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"></path>
+</svg>
+</div>
+</div>
+<h2 class="text-xl font-bold uppercase tracking-wide text-gray-900 dark:text-white mb-1">CV. Janur Keramas</h2>
+<p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Jl. Palak Lagi Br. Biya, Keramas-Gianyar, Bali.<br/>
+                    081999649721 | janurkeramas@gmail.com
+                </p>
+</div>
+<hr class="border-border-light dark:border-border-dark mx-6"/>
+<div class="px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+<div class="space-y-1">
+<h3 class="font-semibold text-gray-900 dark:text-white mb-2">Kepada:</h3>
+<p class="font-medium text-gray-800 dark:text-gray-200">Mandapa, a Ritz-Carlton Reserve</p>
+<p class="text-gray-600 dark:text-gray-400 text-xs leading-relaxed">
+                        Jl. Raya Kedewatan, Banjar Kedewatan Kec. Ubud,<br/>
+                        Kab. Gianyar, Bali 80571
+                    </p>
+</div>
+<div class="md:text-right space-y-1">
+<div class="flex justify-between md:justify-end gap-4">
+<span class="text-gray-500 dark:text-gray-400">Tanggal Terbit:</span>
+<span class="font-medium text-gray-900 dark:text-white">10-01-2026</span>
+</div>
+<div class="flex justify-between md:justify-end gap-4">
+<span class="text-gray-500 dark:text-gray-400">Berlaku Sampai:</span>
+<span class="font-medium text-gray-900 dark:text-white">10-03-2026</span>
+</div>
+</div>
+</div>
+<div class="text-center py-4">
+<h3 class="text-lg font-semibold text-gray-900 dark:text-white border-b-2 border-primary inline-block pb-1">
+                    Penawaran Harga
+                </h3>
+</div>
+<div class="px-6 pb-6 overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700/50 dark:text-gray-300">
+<tr>
+<th class="px-4 py-3 rounded-l-md w-1/2" scope="col">Deskripsi</th>
+<th class="px-4 py-3 text-center w-16" scope="col">Qty</th>
+<th class="px-4 py-3 text-right" scope="col">Harga</th>
+<th class="px-4 py-3 text-right rounded-r-md" scope="col">Total</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="bg-white dark:bg-paper-dark hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+<td class="px-4 py-4 font-medium text-gray-900 dark:text-white whitespace-normal">
+                                Tutup Yogurt size kecil
+                            </td>
+<td class="px-4 py-4 text-center text-gray-600 dark:text-gray-300">
+                                1
+                            </td>
+<td class="px-4 py-4 text-right text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                                Rp 8.000
+                            </td>
+<td class="px-4 py-4 text-right font-semibold text-gray-900 dark:text-white whitespace-nowrap">
+                                Rp 8.000
+                            </td>
+</tr>
+<tr class="bg-gray-50 dark:bg-gray-800/50 font-bold border-t-2 border-border-light dark:border-border-dark">
+<td class="px-4 py-3 text-right text-gray-900 dark:text-white" colspan="3">Total Amount</td>
+<td class="px-4 py-3 text-right text-primary">Rp 8.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 pb-12 pt-4">
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-1">Note:</h4>
+<div class="text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-700/30 p-3 rounded border border-gray-100 dark:border-gray-700">
+<p>Produksi dimulai setelah PO diterima. Maksimal produksi 30 hari per 100 pcs.</p>
+</div>
+</div>
+<div class="h-2 w-full bg-primary absolute bottom-0"></div>
+</div>
+<div class="fixed bottom-6 right-6 md:hidden">
+<button class="bg-primary hover:bg-opacity-90 text-white p-4 rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+<span class="material-icons">send</span>
+</button>
+</div>
+</main>
+
+</body></html>

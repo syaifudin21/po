@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Offer List Screen</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "primary-dark": "#005a61",
+                        "primary-light": "#00858f",
+                        "background-light": "#f7f7f7",
+                        "background-dark": "#1a1a1a",
+                        "surface-dark": "#262626",
+                        "surface-light": "#ffffff",
+                        "status-pending": "#eab308",
+                        "status-accepted": "#22c55e",
+                        "status-expired": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 15px -3px rgba(0, 108, 117, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .glass-panel {
+                @apply bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-xl border border-white/20 dark:border-white/5;
+            }
+            .nav-item-active {
+                @apply text-primary;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-300">
+<header class="fixed top-0 z-50 w-full glass-panel border-b border-slate-200/50 dark:border-white/5">
+<div class="flex items-center justify-between px-4 py-4 max-w-md mx-auto w-full md:max-w-full relative">
+<button class="size-10 rounded-full flex items-center justify-center text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Offers</h1>
+<div class="size-10 rounded-full flex items-center justify-center overflow-hidden border border-slate-200 dark:border-white/10">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZGxvYUNz5920PG7bcKExwNRaTlk1dPQZ5TzRycE5EgZHzKcpGZ8_d3QJfvYrRCUdPvg6eymsHviqpzxSEJNAXDH87o7eqJqkV8Z-E4znpuMVtDpy9nCwiCkygoGdLFPFc6GzyJ-MsmKT63t3Xg4Vsv-XFA6R_MAfOlMtvgZnxTanTkWS09j5-nVdUnqlr2RfoekBOlRgtVjFre3yivAMANd60vxQ_r-fimfKRXDED8jit9H8Dwa0CpI3_1ZqYzReW7_vGOXJr5RFW"/>
+</div>
+</div>
+</header>
+<main class="relative pt-24 pb-32 min-h-screen w-full max-w-md mx-auto md:max-w-full md:px-6 lg:max-w-4xl">
+<div class="px-4 space-y-6">
+<div class="flex gap-3 sticky top-20 z-40 py-2 -mx-4 px-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+<div class="relative flex-1">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-3 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-white/10 rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm" placeholder="Search offers..." type="text"/>
+</div>
+<button class="size-[50px] shrink-0 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-white/10 rounded-2xl flex items-center justify-center text-slate-700 dark:text-slate-200 shadow-sm hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-slate-200 dark:border-white/5 shadow-soft hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-1 block">#OFF-2023-001</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-base">PT. Sinar Jaya Abadi</h3>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-semibold border border-yellow-200 dark:border-yellow-700/30">
+                            Pending
+                        </span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs mb-3">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 24, 2023</span>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Total Amount</span>
+<span class="text-lg font-bold text-primary dark:text-primary-light">Rp 15.450.000</span>
+</div>
+<button class="size-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-slate-200 dark:border-white/5 shadow-soft hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-1 block">#OFF-2023-089</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-base">CV. Maju Mundur</h3>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold border border-green-200 dark:border-green-700/30">
+                            Accepted
+                        </span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs mb-3">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 22, 2023</span>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Total Amount</span>
+<span class="text-lg font-bold text-primary dark:text-primary-light">Rp 8.200.000</span>
+</div>
+<button class="size-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-slate-200 dark:border-white/5 shadow-soft hover:border-primary/30 transition-all cursor-pointer opacity-80 hover:opacity-100">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-1 block">#OFF-2023-042</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-base">Budi Santoso</h3>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-semibold border border-red-200 dark:border-red-700/30">
+                            Expired
+                        </span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs mb-3">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 15, 2023</span>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Total Amount</span>
+<span class="text-lg font-bold text-slate-500 dark:text-slate-400">Rp 3.500.000</span>
+</div>
+<button class="size-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-slate-200 dark:border-white/5 shadow-soft hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div>
+<span class="text-xs font-mono text-slate-400 dark:text-slate-500 mb-1 block">#OFF-2023-015</span>
+<h3 class="font-bold text-slate-900 dark:text-white text-base">Toko Baru Jaya</h3>
+</div>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-semibold border border-yellow-200 dark:border-yellow-700/30">
+                            Pending
+                        </span>
+</div>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs mb-3">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 10, 2023</span>
+</div>
+<div class="flex justify-between items-end border-t border-slate-100 dark:border-white/5 pt-3">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Total Amount</span>
+<span class="text-lg font-bold text-primary dark:text-primary-light">Rp 22.100.000</span>
+</div>
+<button class="size-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 z-50 w-full glass-panel border-t border-slate-200/50 dark:border-white/5 pb-safe">
+<div class="max-w-md mx-auto md:max-w-full flex justify-around items-center h-[60px] md:h-[70px]">
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">dashboard</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Home</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">inventory_2</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Products</span>
+</button>
+<div class="-mt-8 relative">
+<button class="size-14 rounded-full bg-primary text-white shadow-lg shadow-primary/40 flex items-center justify-center hover:bg-primary-light active:scale-95 transition-all ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined text-[28px]">local_offer</span>
+</button>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary dark:text-primary-light">Offers</span>
+</div>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">receipt_long</span>
+<span class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 flex items-center justify-center bg-red-500 text-white text-[9px] font-bold rounded-full px-1 border-2 border-white dark:border-[#262626]">3</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Invoices</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center gap-1 group">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-[26px] group-hover:text-primary transition-colors group-active:scale-90">settings</span>
+</div>
+<span class="text-[10px] font-medium text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">Settings</span>
+</button>
+</div>
+<div class="h-[env(safe-area-inset-bottom)]"></div>
+</nav>
+</body></html>
